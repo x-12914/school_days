@@ -29,6 +29,7 @@ class Room():
         self.__description = description
         self.__exits = {}
         self.__items =[]
+        self.__npc =[]
 
     def set_exit(self, direction, neighbour):
         """ Define an exit from this room.
@@ -96,6 +97,14 @@ class Room():
     def remove_item(self, item):
         self.__items.remove(item)
 
-    def get_item(self, item):
+    def get_items(self):
         return self.__items
-    
+
+    def add_npc(self, npc):
+        self.__npc.append(npc)
+
+    def get_npcs(self):
+        return self.__npc
+
+    def remove_npc(self, npc):
+        self.__npc.remove(npc)
