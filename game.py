@@ -30,6 +30,8 @@ class Game():
         self.__inventory = []
         self.__max_weight = 15
         self.__current_weight = 0
+        self.__current_time = 540
+        self.__closing_time = 1080
 
     def create_rooms(self):
         """ Create all the rooms and link their exits together. """
@@ -75,7 +77,7 @@ class Game():
 
         overdue_book = Item(
             "overdue book",
-            "an overdue booky",
+            "an overdue book",
             "2"
         )
 
@@ -208,10 +210,12 @@ class Game():
         print(inventory)
 
     def display_time(self):
-        #incomplete - Bash
-        print(time)
+        hours = self.__current_time // 60
+        minutes = self.__current_time % 60
+        print(f"Current Time: {hours:02}:{minutes:02}")
 
     def advance_time(self, minutes):
-        #incomplete - Bash
+        self.__current_time += minutes
+        self.display_time()
 
     
